@@ -12,7 +12,7 @@ A desktop application for managing (primarily arm wrestling) tournament brackets
 
 ### macOS
 1. Head to the [**Releases**](../../releases) page
-2. Download the latest `BracketBuddy-macOS-Universal.dmg`
+2. Download the latest `.dmg` file for your computer (Intel or Apple Silicon)
 3. Open the .dmg file
 4. Drag BracketBuddy to your Applications folder
 5. Right-click the app and select "Open" (first launch only, for unsigned apps)
