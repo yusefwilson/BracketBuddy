@@ -371,6 +371,12 @@ const import_tournament = async (_: Electron.IpcMainInvokeEvent): Promise<ApiRes
 
         const tournament = Tournament.deserialize(loadResult.data.data!);
 
+        // Files from SignupSidekick list each bracket's competitors but have no matches, so generate them here.
+        // Brackets that already have matches are left alone, so their results survive.
+        tournament.brackets
+            .filter(bracket => bracket.competitors.length >= 2 && bracket.getMatches().length === 0)
+            .forEach(bracket => bracket.initialize());
+
         // Save the imported tournament to the internal storage
         await save_tournament(_, tournament);
 
